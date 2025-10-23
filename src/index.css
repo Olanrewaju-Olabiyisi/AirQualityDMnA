@@ -1,13 +1,134 @@
-body {
+/* Load Lato from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg-1: #000307;
+  --bg-2: #00011f;
+  --card-border: rgba(255,255,255,0.06);
+  --muted: #9aa7b2;
+  --accent: #4dd0e1;
+  --accent-2: #6c63ff;
+  --success: #2ecc71;
+  --danger: #ff6b6b;
+}
+
+/* Ensure full-viewport app and prevent page scrollbar */
+html, body, #root {
+  height: 100%;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  box-sizing: border-box;
+  overflow: hidden; /* no page scrollbar */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #e6eef3;
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  padding: 1rem; /* small frame around the grid */
+}
+
+
+.mb-3 {
+  color: white;
+}
+
+/* Main container becomes a fixed grid that fills the viewport frame */
+.dashboard-grid {
+  height: calc(100vh - 2rem); /* account for body padding */
+  display: grid;
+  grid-template-columns: 50% 50%;
+  /* make left column rows 30% (analysis) / 70% (graph) */
+  grid-template-rows: 30% 70%;
+  gap: 1rem;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(3,6,12,0.55);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;      /* let grid assign the height */
+  overflow: auto;    /* internal scrolling only */
+}
+
+/* keep card headers / short paragraphs from expanding */
+.card > h5,
+.card > h2,
+.card > p {
+  flex: 0 0 auto;
+}
+
+/* subtle hover lift */
+.card:hover {
+  transform: translateY(-3px);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+/* If you use a chart container element inside the card, ensure it grows */
+.chart-area {
+  flex: 1 1 auto;    /* take remaining vertical space inside the card */
+  min-height: 0;     /* allow children to scroll/measure correctly */
+  overflow: hidden;  /* prevent chart overflow from leaking out */
+}
+
+/* Table card tweaks */
+.table {
+  color: #e6eef3;
+  background: transparent;
+}
+.table-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto; /* table scrolls within its card */
+}
+
+/* Buttons look */
+.btn-primary {
+  background-image: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border: none;
+  color: #04202a;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* Responsive fallback for very narrow screens */
+@media (max-width: 820px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    height: auto;
+    max-height: 100vh;
+  }
+  html, body, #root { overflow: auto; } /* allow page scroll on tiny screens */
+}
+
+/* Accessibility: focus outline */
+:focus {
+  outline: 3px solid rgba(77,208,225,0.18);
+  outline-offset: 3px;
+}
+
+/* Place cards into the layout by explicit classes */
+.dashboard-grid > .analysis-card { /* analysis (top-left) */
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+.dashboard-grid > .graph-card { /* graph (bottom-left) */
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+.dashboard-grid > .table-card { /* table spans full right side */
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
 }
